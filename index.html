@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fugitive - Short Story</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #000; /* cinematic black background */
+            color: #fff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        h1, p {
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+        h1 {
+            margin: 10px 0 5px 0;
+            font-size: 2.5em;
+            animation-delay: 0.5s;
+        }
+        p {
+            margin: 0 0 20px 0;
+            font-size: 1.2em;
+            animation-delay: 1.5s;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        video {
+            max-width: 90%;
+            max-height: 70%;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        #playBtn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            display: none; /* hidden unless needed */
+        }
+    </style>
+</head>
+<body>
+    <h1>The Fugitive</h1>
+    <p>A short story narrated with the use of sound effects</p>
+
+    <video id="animation" autoplay muted loop>
+        <source src="animation.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <audio id="backgroundAudio" loop>
+        <source src="audio.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button id="playBtn">Play Audio</button>
+
+    <script>
+        const audio = document.getElementById('backgroundAudio');
+        const playBtn = document.getElementById('playBtn');
+        const video = document.getElementById('animation');
+
+        // Keep video muted so it can autoplay
+        video.muted = true;
+
+        // Try autoplaying audio
+        window.addEventListener('load', () => {
+            audio.play().catch(() => {
+                // If autoplay fails, show play button
+                playBtn.style.display = 'block';
+            });
+        });
+
+        // Play audio on button click if autoplay was blocked
+        playBtn.addEventListener('click', () => {
+            audio.play();
+            playBtn.style.display = 'none'; // hide button after clicking
+        });
+    </script>
+</body>
+</html>
